@@ -4,7 +4,7 @@ import json
 import logging
 import pandas as pd
 import numpy as np
-import igraph as ig
+
 import matplotlib.pyplot as plt
 from tqdm import tqdm
 
@@ -121,9 +121,11 @@ class System:
         V_o_d = {}
         for idx in V:
             if isinstance(V_obj[idx], ServiceNode):
-                day, skills = V_obj[idx].request.day, V_obj[idx].request.skills
+                day, skills_ids = V_obj[idx].request.day, V_obj[idx].request.skills
+                # Convert request skill IDs to indices to match K_o
+                r_skills = [s for s in K if self.skills_objs[s].id in skills_ids]
                 for o in O_d[day]:
-                    if set(skills) <= set(K_o[o]):
+                    if set(r_skills) <= set(K_o[o]):
                         V_o_d.setdefault((o, day), []).append(idx)
 
         # Map start/end depots per operator

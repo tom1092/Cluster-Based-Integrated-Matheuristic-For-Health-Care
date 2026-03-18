@@ -84,7 +84,7 @@ def main():
             params=params
         )
         
-        logging.info("Process completed successfully.")
+        logging.info("Process completed")
         
     except KeyboardInterrupt:
         logging.info("Process interrupted by user.")
