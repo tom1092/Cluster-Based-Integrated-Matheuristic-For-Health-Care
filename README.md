@@ -46,6 +46,8 @@ pip install gurobipy numpy pandas matplotlib tqdm
   - `dak_medoids.py`: The DAK-Medoids clustering MIP formulation.
   - `nominal_model.py`: Standard Mixed-Integer Programming model for the HHCRS.
 - `DOM/`: Domain Object Model containing class definitions for Requests, Projects, and Operators.
+- `results/`: Folder containing the results of each run of the CIM method.
+- `schedules/`: Folder containing the obtained schedules for each operator during the week using the CIM method.
 
 ## Input Data Configuration
 
@@ -90,6 +92,6 @@ The CIM model processes each session through three distinct steps:
 
 At the conclusion of the execution, the project generates:
 
-1. **Detailed Schedule**: A CSV file (e.g., `sched_...csv`) mapping each request to its assigned operator, including the scheduled start time and duration.
-2. **Operator Statistics**: A CSV file (e.g., `result_stats_...csv`) containing aggregate performance metrics such as working time, routing time, and overall costs.
-3. **Statistical Plot**: A PNG image (e.g., `result_stats_...png`) providing a visual representation of workload distribution across all operators.
+1. **Detailed Schedule**: A CSV file (e.g., `schedules/sched_...csv`) mapping each request to its assigned operator, including the scheduled start time and duration.
+2. **Operator Statistics**: A CSV file (e.g., `results/result_stats_...csv`) containing aggregate performance metrics such as working time, routing time, and overall costs.
+3. **Statistical Plot**: A PNG image (e.g., `results/result_stats_...png`) providing a visual representation of workload distribution across all operators.
