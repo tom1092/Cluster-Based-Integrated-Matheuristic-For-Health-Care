@@ -198,9 +198,9 @@ class Nominal:
                 if self.D_i[i] == self.D_i[j] and ((i in self.morning_requests and j in self.morning_requests) 
                                                   or (i in self.afternoon_requests and j in self.afternoon_requests)):
                     # Time conflict or same request
-                    if (self.alfa_i[i] + self.T_i[i] > self.beta_i[j] and self.alfa_i[j] + self.T_i[j] > self.beta_i[i]) \
-                       or (self.beta_i[j] < self.alfa_i[i]) or i == j:
+                    if (self.alfa_i[i] + self.T_i[i] + self.tau[self.P_i[i], self.P_i[j]] > self.beta_i[j]) or i == j:
                         CompR[i, j] = 0
+                        #print(f"Requests {i} and {j} are incompatible.")
 
         # --- DECISION VARIABLES ---
 

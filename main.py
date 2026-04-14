@@ -1,11 +1,7 @@
 import argparse
 import sys
-import logging
 import traceback
 from system import System
-
-# Configure logging for better visibility
-logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
 
 def parse_arguments():
     """Parses command-line arguments for the HHCR system."""
@@ -67,34 +63,23 @@ def main():
     
     model_type = model_mapping.get(args.model)
     
-    logging.info(f"Initialized {model_type} model")
-    logging.info(f"Parameters: {params}")
+    print(f"Initializing {model_type} model")
+    print(f"Parameters: {params}")
     
-    try:
-        # Initialize the system and execute the pipeline
-        system = System("HHCR", model_type=model_type, out_file=args.out)
+    # Initialize the system and execute the pipeline
+    system = System("HHCR", model_type=model_type, out_file=args.out)
+    
+    system.fit(
+        projects_file="data/patients.csv",
+        operators_file="data/operators.csv",
+        requests_file="data/requests.csv",
+        skills_file="data/skills.csv",
+        n_threads=args.nt,
+        time_limit=args.time,
+        params=params
+    )
+    print("Process completed")
         
-        system.fit(
-            projects_file="data/patients.csv",
-            operators_file="data/operators.csv",
-            requests_file="data/requests.csv",
-            skills_file="data/skills.csv",
-            n_threads=args.nt,
-            time_limit=args.time,
-            params=params
-        )
-        
-        logging.info("Process completed")
-        
-    except KeyboardInterrupt:
-        logging.info("Process interrupted by user.")
-        sys.exit(0)
-    except Exception as e:
-        logging.error(f"An error occurred: {e}")
-        # Only show traceback for unexpected programmer errors
-        if not isinstance(e, (ValueError, FileNotFoundError)):
-            traceback.print_exc()
-        sys.exit(1)
 
 if __name__ == "__main__":
     main()

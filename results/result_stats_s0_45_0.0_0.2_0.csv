@@ -1,0 +1,4 @@
+seed|rho|theta_o|delta|sigma|lambda|Operator|Working Time|Contracted Time|Service Time|Number of Visits|Number Single Shifts|Number of Double Shifts|Routing Time|Overtime|Idle time|Routing Cost|Overtime Cost|Idle time Cost|Unserved Time|Unserved Cost|Total Cost|Coverage
+0|0.37|0.68|0.0|0.2|0|16|278.0|2400|270|4|3|0|8.0|0.0|0.0|2.96|0.0|0.0|1860|372.0|375.33|0.33
+0|0.37|0.82|0.0|0.2|0|12|240.0|2340|240|4|4|0|0|0.0|0.0|0.0|0.0|0.0|1860|372.0|375.33|0.33
+0|0.37|0.55|0.0|0.2|0|15|446.0|2580|420|6|5|0|1.0|0.0|25.0|0.37|0.0|0.0|1860|372.0|375.33|0.33
