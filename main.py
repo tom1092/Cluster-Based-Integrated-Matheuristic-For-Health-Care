@@ -30,7 +30,7 @@ def parse_arguments():
     
     # Model selection
     parser.add_argument('--model', type=str, default="greedy", 
-                        choices=["greedy", "nominal"], 
+                        choices=["greedy", "nominal", "nominalDayDecomposition", "Benders"], 
                         help="Model selection: 'greedy' maps to CIM (Cluster-based Integrated Matheuristic)")
     
     return parser.parse_args()
@@ -58,7 +58,9 @@ def main():
     # Map CLI choices to inner System model identifiers
     model_mapping = {
         "greedy": "CIM",
-        "nominal": "Nominal"
+        "nominal": "Nominal",
+        "nominalDayDecomposition": "NominalDayDecomposition",
+        "Benders": "NominalBenderV1"
     }
     
     model_type = model_mapping.get(args.model)

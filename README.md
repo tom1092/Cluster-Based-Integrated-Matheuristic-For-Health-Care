@@ -4,7 +4,7 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Gurobi](https://img.shields.io/badge/Gurobi-9.0%2B-green.svg)](https://www.gurobi.com/)
 
-This repository provides the reference implementation for the research paper:  
+This repository provides the reference implementation for the research paper:
 **"Integrated Decisions in Home Care Planning: An Exact Formulation and a Cluster-Based Matheuristic"**
 
 ## Abstract
@@ -45,6 +45,8 @@ pip install gurobipy numpy pandas matplotlib tqdm
   - `cim.py`: The Cluster-based Integrated Matheuristic logic.
   - `dak_medoids.py`: The DAK-Medoids clustering MIP formulation.
   - `nominal_model.py`: Standard Mixed-Integer Programming model for the HHCRS.
+  - `nominal_model_bender_v1.py`: The Logic Based Benders Decomposiion approach described in the revisions of the paper.
+  - `nominal_model_day_decomposition.py`: The heuristic day decomposition approach of the problem described in the revision of the paper
 - `DOM/`: Domain Object Model containing class definitions for Requests, Projects, and Operators.
 - `results/`: Folder containing the results of each run of the CIM method.
 - `schedules/`: Folder containing the obtained schedules for each operator during the week using the CIM method.

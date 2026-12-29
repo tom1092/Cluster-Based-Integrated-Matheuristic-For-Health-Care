@@ -11,8 +11,6 @@ from tqdm import tqdm
 from preprocessing import PreprocessingModule
 from DOM.operator_node import OperatorNode
 from DOM.service_node import ServiceNode
-from models.cim import CIM
-from models.nominal_model import Nominal
 from utils import minutes_to_time, append_to_csv
 
 
@@ -178,6 +176,7 @@ class System:
          self.G_p, self.min_oper_required) = self.create_sets()
 
         if self.model_type == "Nominal":
+            from models.nominal_model import Nominal
             self.model = Nominal(
                 self.P, self.R, self.D, self.S, self.O, self.O_d, self.K, self.V_obj,
                 self.V, self.V_o_d, self.K_o, self.b_o, self.e_o, self.H_o, self.N_p,
@@ -186,6 +185,7 @@ class System:
                 self.min_oper_required, params=params
             )
         elif self.model_type == "CIM":
+            from models.cim import CIM
             # Load project coordinates if using CIM
             coords_file = "data/coords.csv"
             try:
@@ -202,7 +202,27 @@ class System:
                 self.beta_i, self.C_o, self.G_p, self.tau, self.theta,
                 self.min_oper_required, coords_dict, params=params
             )
+        elif self.model_type == "NominalBenderV1":
+            from models.nominal_model_bender_v1 import NominalModelBenderV1
+            self.model = NominalModelBenderV1(
+                self.P, self.R, self.D, self.S, self.O, self.O_d, self.K, self.V_obj,
+                self.V, self.V_o_d, self.K_o, self.b_o, self.e_o, self.H_o, self.N_p,
+                self.P_i, self.D_i, self.Q_i, self.K_i, self.T_i, self.alfa_i,
+                self.beta_i, self.C_o, self.G_p, self.tau, self.theta,
+                self.min_oper_required, params=params
+            )
 
+        elif self.model_type == "NominalDayDecomposition":
+            from models.nominal_model_day_decomposition import NominalModelDayDecomposition
+
+            self.model = NominalModelDayDecomposition(
+                self.P, self.R, self.D, self.S, self.O, self.O_d, self.K, self.V_obj,
+                self.V, self.V_o_d, self.K_o, self.b_o, self.e_o, self.H_o, self.N_p,
+                self.P_i, self.D_i, self.Q_i, self.K_i, self.T_i, self.alfa_i,
+                self.beta_i, self.C_o, self.G_p, self.tau, self.theta,
+                self.min_oper_required, params=params
+            )
+        
         if self.model:
             self.model.optimize(n_threads, time_limit)
 
